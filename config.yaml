@@ -1,0 +1,82 @@
+# OCR Assistant 配置文件
+
+# OCR引擎配置
+ocr:
+  # 默认引擎
+  default_engine: "paddleocr"
+
+  # 引擎特定配置
+  engines:
+    paddleocr:
+      enabled: true
+      use_gpu: false
+      use_mp: true          # 多进程
+      total_process_num: 1
+      lang: "ch"           # ch, en, french, german, korean, japan
+      det_model_dir: null   # 自定义模型路径
+      rec_model_dir: null
+      cls_model_dir: null
+
+    tesseract:
+      enabled: true
+      lang: "chi_sim+eng"   # 语言包
+      oem: 3               # OCR引擎模式
+      psm: 6               # 页面分割模式
+      config: ""           # 额外配置
+
+    easyocr:
+      enabled: true
+      lang_list: ["ch_sim", "en"]
+      gpu: false
+      model_storage_directory: null
+      download_enabled: true
+
+    trocr:
+      enabled: false       # 需要额外安装
+      model_name: "microsoft/trocr-base-printed"
+      device: "cpu"
+
+  # 引擎选择策略
+  selection_strategy:
+    mode: "single"         # single, ensemble, fallback
+    primary: "paddleocr"
+    fallback: ["tesseract", "easyocr"]
+    confidence_threshold: 0.8
+
+# 图像处理配置
+image:
+  dpi: 300                 # 图像分辨率
+  enhance: true            # 是否进行图像增强
+  denoise: true            # 是否去噪
+  auto_rotate: true        # 自动旋转
+  contrast_enhance: true   # 对比度增强
+
+# 输出配置
+output:
+  word_format: "docx"      # Word格式
+  keep_images: true        # 是否保留图像
+  preserve_layout: true    # 保持版面布局
+  temp_dir: "./temp"       # 临时目录
+  output_dir: "./output"   # 输出目录
+
+# 性能配置
+performance:
+  max_workers: 4           # 最大并发数
+  batch_size: 5            # 批处理大小
+  memory_limit: "2GB"      # 内存限制
+  enable_gpu: false        # GPU加速
+
+# 日志配置
+logging:
+  level: "INFO"            # 日志级别
+  file: "./logs/ocr.log"   # 日志文件
+  max_size: "10MB"         # 日志文件最大大小
+  backup_count: 5          # 备份文件数量
+
+# 安全配置
+security:
+  auto_cleanup_temp: true
+  secure_delete: true
+  memory_clear: true
+  access_control: true
+  audit_log: false
